@@ -96,20 +96,31 @@ extension NSAttributedString {
     ///   - textFont: font of the prefix and postfix.
     ///   - iconSize: point size of the icon, `textFont.pointSize` when `nil`.
     ///   - color: color of the whole string, unchanged when `nil`.
+    ///   - iconColor: color of the icon, `color` when `nil`.
+    ///
+    /// When there is text, the icon is centered vertically on the text's capital letters,
+    /// so a bigger or smaller icon still lines up with the text.
     public static func fa(
         prefix: String = "",
         icon: FA.Icon?,
         postfix: String = "",
         textFont: UIFont,
         iconSize: CGFloat? = nil,
-        color: UIColor? = nil
+        color: UIColor? = nil,
+        iconColor: UIColor? = nil
     ) -> NSAttributedString {
         var textAttributes: [NSAttributedString.Key: Any] = [.font: textFont]
         if let color { textAttributes[.foregroundColor] = color }
         let result = NSMutableAttributedString(string: prefix, attributes: textAttributes)
         if let icon {
             var iconAttributes = textAttributes
-            iconAttributes[.font] = UIFont.fontAwesome(icon.style, size: iconSize ?? textFont.pointSize)
+            let iconFont = UIFont.fontAwesome(icon.style, size: iconSize ?? textFont.pointSize)
+            iconAttributes[.font] = iconFont
+            if let iconColor = iconColor ?? color { iconAttributes[.foregroundColor] = iconColor }
+            if !(prefix + postfix).isEmpty {
+                let iconCenter = (iconFont.ascender + iconFont.descender) / 2
+                iconAttributes[.baselineOffset] = textFont.capHeight / 2 - iconCenter
+            }
             result.append(NSAttributedString(string: icon.text, attributes: iconAttributes))
         }
         result.append(NSAttributedString(string: postfix, attributes: textAttributes))
@@ -164,10 +175,13 @@ extension UILabel {
     /// - Parameters:
     ///   - size: point size of the text, the current size when `nil`.
     ///   - iconSize: point size of the icon, `size` when `nil`.
-    public func setFAText(prefixText: String, icon: FA.Icon?, postfixText: String, size: CGFloat? = nil, iconSize: CGFloat? = nil) {
+    ///   - iconColor: color of the icon, `textColor` when `nil`.
+    public func setFAText(prefixText: String, icon: FA.Icon?, postfixText: String, size: CGFloat? = nil,
+                          iconSize: CGFloat? = nil, iconColor: UIColor? = nil) {
         var base = textFont(of: attributedText, fallback: font ?? .systemFont(ofSize: UIFont.labelFontSize))
         if let size { base = base.withSize(size) }
-        attributedText = .fa(prefix: prefixText, icon: icon, postfix: postfixText, textFont: base, iconSize: iconSize ?? size)
+        attributedText = .fa(prefix: prefixText, icon: icon, postfix: postfixText, textFont: base,
+                             iconSize: iconSize ?? size, iconColor: iconColor)
     }
 }
 
@@ -188,12 +202,12 @@ extension UIButton {
 
     /// Title with an icon: `prefixText`, icon, `postfixText`.
     public func setFAText(prefixText: String, icon: FA.Icon?, postfixText: String, size: CGFloat? = nil,
-                          forState state: UIControl.State = .normal, iconSize: CGFloat? = nil) {
+                          forState state: UIControl.State = .normal, iconSize: CGFloat? = nil, iconColor: UIColor? = nil) {
         var base = textFont(of: attributedTitle(for: state), fallback: titleLabel?.font ?? .systemFont(ofSize: UIFont.buttonFontSize))
         if let size { base = base.withSize(size) }
         let color = titleColor(for: state)
         setAttributedTitle(.fa(prefix: prefixText, icon: icon, postfix: postfixText, textFont: base,
-                               iconSize: iconSize ?? size, color: color), for: state)
+                               iconSize: iconSize ?? size, color: color, iconColor: iconColor), for: state)
     }
 
     public func setFATitleColor(color: UIColor, forState state: UIControl.State = .normal) {
@@ -226,7 +240,8 @@ extension UIBarButtonItem {
     /// letters fall back to the system font.
     public func setFAText(prefixText: String, icon: FA.Icon?, postfixText: String, size: CGFloat) {
         let font = UIFont.fontAwesome(icon?.style ?? .solid, size: size)
-        for state: UIControl.State in [.normal, .highlighted, .selected, .disabled] {
+        // Bar button items only respect normal, highlighted, disabled and focused (#100).
+        for state: UIControl.State in [.normal, .highlighted, .disabled, .focused] {
             setTitleTextAttributes([.font: font], for: state)
         }
         title = prefixText + (icon?.text ?? "") + postfixText

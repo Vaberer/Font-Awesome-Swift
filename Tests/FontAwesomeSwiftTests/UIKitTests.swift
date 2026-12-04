@@ -50,6 +50,18 @@ struct UIKitTests {
         #expect(textFont.pointSize == 15)
     }
 
+    @Test("Icon color differs from text color and the icon is centered on the text (#71, #27)")
+    func labelIconColorAndCentering() throws {
+        let label = UILabel()
+        label.textColor = .black
+        label.setFAText(prefixText: "a ", icon: .solid(.star), postfixText: "", size: 14, iconSize: 28, iconColor: .orange)
+        let text = try #require(label.attributedText)
+        #expect(text.attribute(.foregroundColor, at: 2, effectiveRange: nil) as? UIColor == .orange)
+        #expect(text.attribute(.foregroundColor, at: 0, effectiveRange: nil) == nil)
+        let offset = try #require(text.attribute(.baselineOffset, at: 2, effectiveRange: nil) as? CGFloat)
+        #expect(offset < 0)
+    }
+
     @Test func buttonIcon() throws {
         let button = UIButton(type: .system)
         button.setFAIcon(icon: .solid(.gear), iconSize: 22, forState: .normal)
