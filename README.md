@@ -23,6 +23,7 @@ Text("Made with \(fa: .solid(.heart)) in Swift")
 
 - **Font Awesome 7.3.1 Free** instead of 4.7: solid, regular and brands.
 - **SwiftUI**: `Text(fa:)`, `Image(fa:)`, `Label(_:fa:)`, `FAIconView` and icons inside localized text.
+- **AppKit** for macOS: `NSImage(icon:size:)`, `NSFont.fontAwesome`, `NSButton`, `NSImageView`, `NSTextField`.
 - **Swift 6**, strict concurrency, iOS 15+, also macOS 12+, tvOS 15+ and visionOS.
 - **Swift Package Manager**, and still CocoaPods.
 - **Generated icon list**: one enum per style, names as on [fontawesome.com](https://fontawesome.com/search?ic=free),
@@ -34,7 +35,7 @@ Text("Made with \(fa: .solid(.heart)) in Swift")
 ## Requirements
 
 - Xcode 16 or newer (Swift 6). Tested with Xcode 27.2.
-- iOS 15, macOS 12, tvOS 15 or visionOS 1. The UIKit extensions are available where UIKit is.
+- iOS 15, macOS 12, tvOS 15 or visionOS 1. The UIKit extensions are available where UIKit is, the AppKit ones on macOS.
 
 ## Installation
 
@@ -143,6 +144,12 @@ UIImage(icon: .brands(.twitter), size: CGSize(width: 35, height: 35), textColor:
 // Following tintColor
 UIImage(icon: .solid(.bell), size: CGSize(width: 24, height: 24)).withRenderingMode(.alwaysTemplate)
 
+// With a shadow (the icon shrinks so the shadow fits)
+let shadow = NSShadow()
+shadow.shadowOffset = CGSize(width: 0, height: 2)
+shadow.shadowBlurRadius = 3
+UIImage(icon: .solid(.star), size: CGSize(width: 40, height: 40), textColor: .systemYellow, shadow: shadow)
+
 // Stacked icons: a bigger background, or a smaller one with bgLarge: false
 UIImage(bgIcon: .regular(.square), bgTextColor: .white, topIcon: .brands(.twitter), topTextColor: .white, bgLarge: true)
 UIImage(bgIcon: .solid(.camera), bgTextColor: .black, topIcon: .solid(.ban), topTextColor: .red, bgLarge: false)
@@ -204,6 +211,21 @@ slider.setFAMaximumValueImage(icon: .solid(.volumeHigh))
 
 viewController.faTitle = .brands(.github)          // icon as the navigation bar title
 ```
+
+## AppKit (macOS)
+
+```swift
+NSImage(icon: .brands(.github), size: CGSize(width: 16, height: 16))                 // template image
+NSImage(icon: .solid(.heart), size: CGSize(width: 32, height: 32), textColor: .systemRed)
+
+button.setFAIcon(icon: .solid(.gear))
+imageView.setFAIcon(icon: .solid(.house))
+textField.setFAText(prefixText: "Star ", icon: .regular(.star), postfixText: "", iconColor: .systemOrange)
+
+NSFont.fontAwesome(.solid, size: 20)
+```
+
+In SwiftUI on macOS everything from the SwiftUI section works the same.
 
 ## Example app
 

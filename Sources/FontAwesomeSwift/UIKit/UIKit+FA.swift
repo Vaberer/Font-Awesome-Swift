@@ -20,22 +20,36 @@ extension UIImage {
     /// An image of the icon, centered and as large as fits in `size`.
     ///
     /// For an image that follows `tintColor`, call `.withRenderingMode(.alwaysTemplate)` on the result.
+    ///
+    /// - Parameter shadow: a shadow under the icon (#94). The icon gets smaller so the shadow fits in `size`.
     public convenience init(
         icon: FA.Icon,
         size: CGSize,
         orientation: UIImage.Orientation = .up,
         textColor: UIColor = .black,
-        backgroundColor: UIColor = .clear
+        backgroundColor: UIColor = .clear,
+        shadow: NSShadow? = nil
     ) {
         let format = UIGraphicsImageRendererFormat.preferred()
         format.opaque = false
         let image = UIGraphicsImageRenderer(size: size, format: format).image { context in
+            let bounds = CGRect(origin: .zero, size: size)
             if backgroundColor != .clear {
                 backgroundColor.setFill()
-                context.fill(CGRect(origin: .zero, size: size))
+                context.fill(bounds)
             }
-            icon.draw(in: context.cgContext, rect: CGRect(origin: .zero, size: size),
-                      color: textColor.cgColor, flipped: true)
+            var rect = bounds
+            if let shadow {
+                let offset = shadow.shadowOffset
+                let blur = shadow.shadowBlurRadius
+                // Room for the shadow on the side it falls to, so it is not cut off.
+                rect = CGRect(x: blur + max(0, -offset.width), y: blur + max(0, -offset.height),
+                              width: size.width - 2 * blur - abs(offset.width),
+                              height: size.height - 2 * blur - abs(offset.height))
+                let color = (shadow.shadowColor as? UIColor ?? UIColor.black.withAlphaComponent(1 / 3)).cgColor
+                context.cgContext.setShadow(offset: offset, blur: blur, color: color)
+            }
+            icon.draw(in: context.cgContext, rect: rect, color: textColor.cgColor, flipped: true)
         }
         if let cgImage = image.cgImage {
             self.init(cgImage: cgImage, scale: image.scale, orientation: orientation)

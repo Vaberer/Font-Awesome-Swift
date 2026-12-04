@@ -19,6 +19,20 @@ struct UIKitTests {
         #expect(image.cgImage != nil)
     }
 
+    @Test("Shadow falls in the direction of its offset and fits in the image (#94)")
+    func imageShadow() throws {
+        let shadow = NSShadow()
+        shadow.shadowOffset = CGSize(width: 0, height: 6)
+        shadow.shadowBlurRadius = 0
+        shadow.shadowColor = UIColor.red
+        let image = UIImage(icon: .solid(.square), size: CGSize(width: 40, height: 40), textColor: .black, shadow: shadow)
+        #expect(image.size == CGSize(width: 40, height: 40))
+        let cgImage = try #require(image.cgImage)
+        let rows = try #require(lowestRows(in: cgImage))
+        // In a top-left image a downward shadow has red pixels below the lowest black pixel.
+        #expect(rows.red > rows.black)
+    }
+
     @Test func stackedImageIsTwiceTheSize() {
         let image = UIImage(bgIcon: .solid(.circle), topIcon: .brands(.twitter), bgLarge: true, size: CGSize(width: 20, height: 20))
         #expect(image.size == CGSize(width: 40, height: 40))
@@ -113,5 +127,24 @@ struct UIKitTests {
         let image = UIImage(icon: FAType.FATwitter, size: CGSize(width: 10, height: 10))
         #expect(image.size == CGSize(width: 10, height: 10))
     }
+}
+
+/// The lowest row (from the top) with a black pixel and with a red pixel.
+private func lowestRows(in image: CGImage) -> (black: Int, red: Int)? {
+    var data = [UInt8](repeating: 0, count: image.width * image.height * 4)
+    guard let context = CGContext(data: &data, width: image.width, height: image.height, bitsPerComponent: 8,
+                                  bytesPerRow: image.width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+    context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+    var black = -1, red = -1
+    for y in 0..<image.height {
+        for x in 0..<image.width {
+            let i = (y * image.width + x) * 4
+            guard data[i + 3] > 200 else { continue }
+            if data[i] < 60, data[i + 1] < 60 { black = y }
+            if data[i] > 200, data[i + 1] < 60 { red = y }
+        }
+    }
+    return (black, red)
 }
 #endif

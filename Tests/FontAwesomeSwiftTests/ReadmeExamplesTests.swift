@@ -40,6 +40,10 @@ struct ReadmeExamplesTests {
         _ = UIImage(icon: .brands(.twitter), size: CGSize(width: 35, height: 35))
         _ = UIImage(icon: .brands(.twitter), size: CGSize(width: 35, height: 35), textColor: .red, backgroundColor: .black)
         _ = UIImage(icon: .solid(.bell), size: CGSize(width: 24, height: 24)).withRenderingMode(.alwaysTemplate)
+        let shadow = NSShadow()
+        shadow.shadowOffset = CGSize(width: 0, height: 2)
+        shadow.shadowBlurRadius = 3
+        _ = UIImage(icon: .solid(.star), size: CGSize(width: 40, height: 40), textColor: .systemYellow, shadow: shadow)
         _ = UIImage(bgIcon: .regular(.square), bgTextColor: .white, topIcon: .brands(.twitter), topTextColor: .white, bgLarge: true)
         _ = UIImage(bgIcon: .solid(.camera), bgTextColor: .black, topIcon: .solid(.ban), topTextColor: .red, bgLarge: false)
 

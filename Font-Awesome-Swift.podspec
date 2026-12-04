@@ -27,6 +27,7 @@ Pod::Spec.new do |s|
   }
   s.frameworks = 'CoreText', 'CoreGraphics'
   s.ios.frameworks = 'UIKit'
+  s.osx.frameworks = 'AppKit'
   s.tvos.frameworks = 'UIKit'
   s.visionos.frameworks = 'UIKit'
 end

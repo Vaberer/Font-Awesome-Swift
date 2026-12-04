@@ -60,7 +60,8 @@ All methods keep their names: `setFAIcon`, `setFAText`, `setFAColor`, `setFATitl
   Pass `textColor` / `selectedTextColor` for the 1.x behavior (original colors).
 - **Stepper and slider images** are templates and follow `tintColor` (#99).
 - `faIcon = nil` and `button.setFAIcon(icon: nil, forState:)` remove the icon (#74).
-- Icons set by the extensions get an accessibility label (`"House"`, `"GitHub"`, …).
+- New: `UIImage(icon:size:…, shadow:)` draws a shadow (#94), and AppKit extensions for macOS (#22).
+- Icons set by the extensions get an accessibility label (`"House"`, `"Github"`, …, the labels from Font Awesome).
 
 ## 5. SwiftUI (new)
 
