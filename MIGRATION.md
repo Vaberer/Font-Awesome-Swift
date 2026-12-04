@@ -7,7 +7,9 @@ Fix the deprecation warnings at your own pace.
 ## 1. Install
 
 - **Swift Package Manager**: add `https://github.com/Vaberer/Font-Awesome-Swift` from `2.0.0` and `import FontAwesomeSwift`.
-- **CocoaPods**: `pod 'Font-Awesome-Swift', '~> 2.0'`, the import stays `import Font_Awesome_Swift`.
+- **CocoaPods**: the trunk is read-only and ends at 1.7.2. Use
+  `pod 'Font-Awesome-Swift', :git => 'https://github.com/Vaberer/Font-Awesome-Swift.git', :tag => '2.0.0'`;
+  the import stays `import Font_Awesome_Swift`.
 - Remove `FontAwesome.ttf` from your target and from `UIAppFonts` in `Info.plist` if you installed 1.x by hand.
   2.0 registers its fonts itself.
 - Minimum versions: iOS 15 and Swift 6 (Xcode 16).

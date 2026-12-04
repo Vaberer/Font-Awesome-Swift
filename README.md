@@ -4,7 +4,7 @@
 ![Swift 6](https://img.shields.io/badge/Swift-6-orange.svg)
 ![Platforms](https://img.shields.io/badge/platforms-iOS%2015%20%7C%20macOS%2012%20%7C%20tvOS%2015%20%7C%20visionOS-blue.svg)
 ![SPM](https://img.shields.io/badge/SPM-compatible-brightgreen.svg)
-![CocoaPods](https://img.shields.io/badge/CocoaPods-2.0.0-brightgreen.svg)
+![CocoaPods](https://img.shields.io/badge/CocoaPods-git%20tag-lightgrey.svg)
 
 Font Awesome 7 icons for SwiftUI and UIKit: 2,163 free icons in three styles (solid, regular, brands),
 type-safe and autocompleted, in Swift 6 with strict concurrency.
@@ -25,7 +25,7 @@ Text("Made with \(fa: .solid(.heart)) in Swift")
 - **SwiftUI**: `Text(fa:)`, `Image(fa:)`, `Label(_:fa:)`, `FAIconView` and icons inside localized text.
 - **AppKit** for macOS: `NSImage(icon:size:)`, `NSFont.fontAwesome`, `NSButton`, `NSImageView`, `NSTextField`.
 - **Swift 6**, strict concurrency, iOS 15+, also macOS 12+, tvOS 15+ and visionOS.
-- **Swift Package Manager**, and still CocoaPods.
+- **Swift Package Manager**. CocoaPods works from the Git tag (the trunk is read-only).
 - **Generated icon list**: one enum per style, names as on [fontawesome.com](https://fontawesome.com/search?ic=free),
   generated from the official metadata by [`tools/generate.py`](tools/generate.py).
 - The **UIKit extensions** from 1.x are still here (`setFAIcon`, `setFAText`, …), and the 1.x `FAType` names
@@ -62,18 +62,18 @@ import FontAwesomeSwift
 
 ### CocoaPods
 
+The CocoaPods trunk became [read-only on December 2, 2026](https://blog.cocoapods.org/CocoaPods-Specs-Repo/),
+so the trunk ends at 1.7.2. Get 2.x straight from the Git tag:
+
 ```ruby
-pod 'Font-Awesome-Swift', '~> 2.0'
+pod 'Font-Awesome-Swift', :git => 'https://github.com/Vaberer/Font-Awesome-Swift.git', :tag => '2.0.0'
 ```
 
 ```swift
 import Font_Awesome_Swift
 ```
 
-The CocoaPods trunk announced that it will
-[stop accepting new versions](https://blog.cocoapods.org/CocoaPods-Specs-Repo/). Until it does, new versions are
-published there too. After that, Swift Package Manager is the way to get updates, or point CocoaPods to the
-repository: `pod 'Font-Awesome-Swift', :git => 'https://github.com/Vaberer/Font-Awesome-Swift.git', :tag => '2.0.0'`.
+Swift Package Manager is the recommended way to get updates.
 
 The fonts are registered automatically the first time you use an icon. There is nothing to add to `Info.plist`.
 
