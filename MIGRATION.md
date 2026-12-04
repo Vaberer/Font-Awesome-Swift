@@ -59,7 +59,7 @@ All methods keep their names: `setFAIcon`, `setFAText`, `setFAColor`, `setFATitl
 - **`UITabBarItem.setFAIcon`** without colors creates template images that follow the tab bar's tint colors.
   Pass `textColor` / `selectedTextColor` for the 1.x behavior (original colors).
 - **Stepper and slider images** are templates and follow `tintColor` (#99).
-- `faIcon = nil` removes the icon (#74).
+- `faIcon = nil` and `button.setFAIcon(icon: nil, forState:)` remove the icon (#74).
 - Icons set by the extensions get an accessibility label (`"House"`, `"GitHub"`, …).
 
 ## 5. SwiftUI (new)

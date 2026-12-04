@@ -189,12 +189,19 @@ extension UILabel {
 
 extension UIButton {
 
-    /// Shows the icon as the title for a state, in the current title point size.
-    public func setFAIcon(icon: FA.Icon, forState state: UIControl.State = .normal) {
+    /// Shows the icon as the title for a state, in the current title point size. `nil` removes it (#74).
+    public func setFAIcon(icon: FA.Icon?, forState state: UIControl.State = .normal) {
         setFAIcon(icon: icon, iconSize: titleLabel?.font.pointSize ?? UIFont.buttonFontSize, forState: state)
     }
 
-    public func setFAIcon(icon: FA.Icon, iconSize: CGFloat, forState state: UIControl.State = .normal) {
+    /// Shows the icon as the title for a state. `nil` removes it.
+    public func setFAIcon(icon: FA.Icon?, iconSize: CGFloat, forState state: UIControl.State = .normal) {
+        guard let icon else {
+            setAttributedTitle(nil, for: state)
+            setTitle(nil, for: state)
+            accessibilityLabel = nil
+            return
+        }
         let color = titleColor(for: state)
         setAttributedTitle(.fa(icon: icon, textFont: .systemFont(ofSize: iconSize), iconSize: iconSize, color: color), for: state)
         accessibilityLabel = icon.label

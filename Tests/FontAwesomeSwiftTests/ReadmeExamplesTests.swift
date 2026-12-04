@@ -56,6 +56,7 @@ struct ReadmeExamplesTests {
         let button = UIButton(type: .system)
         button.setFAIcon(icon: .brands(.github), forState: .normal)
         button.setFAIcon(icon: .brands(.github), iconSize: 35, forState: .normal)
+        button.setFAIcon(icon: nil, forState: .normal)
         button.setFAText(prefixText: "follow me on ", icon: .brands(.twitter), postfixText: ". Thanks!",
                          size: 17, forState: .normal, iconSize: 22, iconColor: .systemBlue)
         button.setFATitleColor(color: .red, forState: .normal)

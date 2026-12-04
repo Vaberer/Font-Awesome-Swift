@@ -70,6 +70,10 @@ struct UIKitTests {
         button.setFATitleColor(color: .red)
         let color = button.attributedTitle(for: .normal)?.attribute(.foregroundColor, at: 0, effectiveRange: nil) as? UIColor
         #expect(color == .red)
+
+        button.setFAIcon(icon: nil, forState: .normal)
+        #expect(button.attributedTitle(for: .normal) == nil)
+        #expect(button.accessibilityLabel == nil)
     }
 
     @Test func barButtonItemIcon() {
