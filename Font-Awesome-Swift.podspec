@@ -1,17 +1,33 @@
 Pod::Spec.new do |s|
   s.name = 'Font-Awesome-Swift'
-  s.version = '1.7.2'
-  s.license = 'MIT'
-  s.summary = 'Font Awesome swift library for iOS.'
+  s.version = '2.0.0'
+  s.license = { :type => 'MIT', :file => 'LICENSE' }
+  s.summary = 'Font Awesome 7 icons for UIKit and SwiftUI, in Swift 6.'
+  s.description = <<-DESC
+    Font Awesome 7 Free (solid, regular and brands) for iOS, tvOS, visionOS and macOS.
+    Type-safe icon enums generated from the Font Awesome metadata, SwiftUI views and modifiers,
+    and the UIKit extensions from 1.x. The fonts are SIL OFL 1.1, the icons CC BY 4.0.
+  DESC
   s.homepage = 'https://github.com/Vaberer/Font-Awesome-Swift'
-  s.screenshots = "https://raw.githubusercontent.com/Vaberer/Font-Awesome-Swift/master/resources/image1.png"
-  s.social_media_url = 'http://twitter.com/vaberer'
-  s.authors = { "Patrik Vaberer" => "patrik.vaberer@gmail.com" }
-  s.source = { :git => 'https://github.com/Vaberer/Font-Awesome-Swift.git', :tag => s.version }
+  s.authors = { 'Patrik Vaberer' => 'patrik.vaberer@gmail.com' }
+  s.source = { :git => 'https://github.com/Vaberer/Font-Awesome-Swift.git', :tag => s.version.to_s }
 
-  s.ios.deployment_target = '8.0'
-  s.source_files   = 'Source/FAIcon.swift'
-  s.resource_bundle = { 'Font-Awesome-Swift' => 'Source/FontAwesome.ttf' }
-  s.frameworks = 'UIKit', 'CoreText'
-  s.requires_arc = true
+  s.swift_versions = ['6.0']
+  s.ios.deployment_target = '15.0'
+  s.tvos.deployment_target = '15.0'
+  s.osx.deployment_target = '12.0'
+  s.visionos.deployment_target = '1.0'
+
+  s.source_files = 'Sources/FontAwesomeSwift/**/*.swift'
+  s.resource_bundles = {
+    'FontAwesomeSwift' => [
+      'Sources/FontAwesomeSwift/Resources/*.otf',
+      'Sources/FontAwesomeSwift/Resources/LICENSE-FontAwesome.txt',
+    ]
+  }
+  s.frameworks = 'CoreText', 'CoreGraphics'
+  s.ios.frameworks = 'UIKit'
+  s.osx.frameworks = 'AppKit'
+  s.tvos.frameworks = 'UIKit'
+  s.visionos.frameworks = 'UIKit'
 end

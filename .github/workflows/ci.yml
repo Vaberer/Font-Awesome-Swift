@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    name: swift test (macOS)
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v5
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - run: swift --version
+      - run: swift build
+      - run: swift test
+
+  ios:
+    name: xcodebuild test (iOS Simulator)
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v5
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Pick an iPhone simulator
+        id: sim
+        run: |
+          udid=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+      - name: Test the package
+        run: xcodebuild test -scheme Font-Awesome-Swift -destination "id=${{ steps.sim.outputs.udid }}"
+      - name: Build the example app
+        run: xcodebuild build -project Example/FontAwesomeExample.xcodeproj -scheme FontAwesomeExample -destination "id=${{ steps.sim.outputs.udid }}" CODE_SIGNING_ALLOWED=NO
+
+  generated:
+    name: Generated code is up to date
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v5
+      - name: Regenerate from the bundled Font Awesome version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/.*fontAwesomeVersion = "\(.*\)"/\1/p' Sources/FontAwesomeSwift/Generated/FA+Aliases.swift)
+          tools/update-fontawesome.sh "$version"
+          git diff --exit-code
