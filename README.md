@@ -1,49 +1,62 @@
-# Font Awesome Swift
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="resources/banner-dark.png">
+  <img alt="Font Awesome Swift: Font Awesome 7 icons for SwiftUI, UIKit and AppKit" src="resources/banner-light.png" width="100%">
+</picture>
 
-[![CI](https://github.com/Vaberer/Font-Awesome-Swift/actions/workflows/ci.yml/badge.svg)](https://github.com/Vaberer/Font-Awesome-Swift/actions/workflows/ci.yml)
-![Swift 6](https://img.shields.io/badge/Swift-6-orange.svg)
-![Platforms](https://img.shields.io/badge/platforms-iOS%2015%20%7C%20macOS%2012%20%7C%20tvOS%2015%20%7C%20visionOS-blue.svg)
-![SPM](https://img.shields.io/badge/SPM-compatible-brightgreen.svg)
-![CocoaPods](https://img.shields.io/badge/CocoaPods-git%20tag-lightgrey.svg)
+<p align="center">
+  <a href="https://github.com/Vaberer/Font-Awesome-Swift/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Vaberer/Font-Awesome-Swift/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white">
+  <img alt="Platforms" src="https://img.shields.io/badge/iOS%2015%20%7C%20macOS%2012%20%7C%20tvOS%2015%20%7C%20visionOS-blue">
+  <img alt="Font Awesome 7.3.1" src="https://img.shields.io/badge/Font%20Awesome-7.3.1-528DD7">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-lightgrey"></a>
+</p>
 
-Font Awesome 7 icons for SwiftUI and UIKit: 2,163 free icons in three styles (solid, regular, brands),
-type-safe and autocompleted, in Swift 6 with strict concurrency.
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#swiftui">SwiftUI</a> ·
+  <a href="#uikit">UIKit</a> ·
+  <a href="#appkit">AppKit</a> ·
+  <a href="#example-app">Example app</a> ·
+  <a href="MIGRATION.md">Migrating from 1.x</a>
+</p>
+
+All 2,163 free [Font Awesome 7](https://fontawesome.com/search?ic=free) icons as type-safe Swift enums,
+with SwiftUI views, UIKit and AppKit extensions. Autocomplete finds every icon, the compiler catches typos,
+and the fonts register themselves.
 
 ```swift
-Text(fa: .brands(.github))
+import FontAwesomeSwift
+
+Text(fa: .solid(.house))
 Label("Settings", fa: .solid(.gear))
 Text("Made with \(fa: .solid(.heart)) in Swift")
 ```
 
-<p align="center">
-  <img width="550" src="resources/swiftui-demo.png" alt="Font Awesome icons rendered with SwiftUI"/>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="resources/swiftui-dark.png">
+  <img alt="SwiftUI code next to the icons it renders" src="resources/swiftui-light.png" width="100%">
+</picture>
 
-## What's new in 2.0
+## Features
 
-- **Font Awesome 7.3.1 Free** instead of 4.7: solid, regular and brands.
-- **SwiftUI**: `Text(fa:)`, `Image(fa:)`, `Label(_:fa:)`, `FAIconView` and icons inside localized text.
-- **AppKit** for macOS: `NSImage(icon:size:)`, `NSFont.fontAwesome`, `NSButton`, `NSImageView`, `NSTextField`.
-- **Swift 6**, strict concurrency, iOS 15+, also macOS 12+, tvOS 15+ and visionOS.
-- **Swift Package Manager**. CocoaPods works from the Git tag (the trunk is read-only).
-- **Generated icon list**: one enum per style, names as on [fontawesome.com](https://fontawesome.com/search?ic=free),
-  generated from the official metadata by [`tools/generate.py`](tools/generate.py).
-- The **UIKit extensions** from 1.x are still here (`setFAIcon`, `setFAText`, …), and the 1.x `FAType` names
-  still compile with deprecation warnings that point to the new names. See [MIGRATION.md](MIGRATION.md).
-- Icons have **accessibility labels**, scale with **Dynamic Type** and follow `tintColor` / `foregroundStyle`.
-
-## Requirements
-
-- Xcode 16 or newer (Swift 6). Tested with Xcode 27.2.
-- iOS 15, macOS 12, tvOS 15 or visionOS 1. The UIKit extensions are available where UIKit is, the AppKit ones on macOS.
+- **Every free icon, type-safe**: `FA.Solid`, `FA.Regular` and `FA.Brands`, named like on fontawesome.com.
+- **SwiftUI**: `Text(fa:)`, `Image(fa:)`, `Label(_:fa:)`, `FAIconView`, icons inside localized text.
+- **UIKit and AppKit**: images, labels, buttons, bars, text fields, steppers, sliders.
+- **Accessible**: every icon has a VoiceOver label and scales with Dynamic Type.
+- **Swift 6** with strict concurrency, no dependencies, no `Info.plist` setup.
+- **Always current**: the icon list is generated from the official Font Awesome metadata.
 
 ## Installation
 
 ### Swift Package Manager
 
-In Xcode: **File › Add Package Dependencies…** and enter `https://github.com/Vaberer/Font-Awesome-Swift`.
+In Xcode choose **File › Add Package Dependencies…** and enter:
 
-Or in `Package.swift`:
+```
+https://github.com/Vaberer/Font-Awesome-Swift
+```
+
+Or add it to `Package.swift`:
 
 ```swift
 dependencies: [
@@ -56,57 +69,48 @@ targets: [
 ]
 ```
 
-```swift
-import FontAwesomeSwift
-```
+**Requirements:** Xcode 16+ (Swift 6), iOS 15, macOS 12, tvOS 15 or visionOS 1.
 
 ### CocoaPods
 
-The CocoaPods trunk became [read-only on December 2, 2026](https://blog.cocoapods.org/CocoaPods-Specs-Repo/),
-so the trunk ends at 1.7.2. Get 2.x straight from the Git tag:
+> [!NOTE]
+> The CocoaPods trunk became [read-only on December 2, 2026](https://blog.cocoapods.org/CocoaPods-Specs-Repo/)
+> and ends at 1.7.2. Install 2.x from the Git tag, or switch to Swift Package Manager.
 
 ```ruby
 pod 'Font-Awesome-Swift', :git => 'https://github.com/Vaberer/Font-Awesome-Swift.git', :tag => '2.0.0'
 ```
 
-```swift
-import Font_Awesome_Swift
-```
-
-Swift Package Manager is the recommended way to get updates.
-
-The fonts are registered automatically the first time you use an icon. There is nothing to add to `Info.plist`.
+With CocoaPods the module is `Font_Awesome_Swift`.
 
 ## Icons
 
-Every style is an enum. The case is the Font Awesome name in camelCase, the raw value is the original name:
+Each style is an enum. A case is the Font Awesome name in camelCase, its raw value is the original name.
+An `FA.Icon` is an icon in one style, and every API takes one.
 
-```swift
-FA.Solid.arrowRight        // "arrow-right"
-FA.Regular.star            // "star"
-FA.Brands.github           // "github"
-FA.Brands.fortyTwoGroup    // "42-group" (names that start with a digit are spelled out)
-```
-
-The APIs take an `FA.Icon`, an icon in one style:
+| Font Awesome | Swift |
+|---|---|
+| `fa-solid fa-house` | `.solid(.house)` |
+| `fa-regular fa-star` | `.regular(.star)` |
+| `fa-brands fa-github` | `.brands(.github)` |
+| `fa-solid fa-arrow-right` | `.solid(.arrowRight)` |
+| `fa-brands fa-500px` | `.brands(.fiveHundredPx)` (names that start with a digit are spelled out) |
 
 ```swift
 let icon: FA.Icon = .solid(.house)
-icon.name      // "house"
-icon.label     // "House", used as the accessibility label
-icon.text      // the glyph, draw it with Font.fontAwesome(icon.style, ...)
-
-FA.Icon(name: "home")                    // aliases work: solid house
-FA.Icon(name: "star", style: .regular)   // from a string, for example from a server
-FA.Icon.all                              // every free icon
+icon.label                              // "House", the VoiceOver label
+FA.Icon(name: "home")                   // from a string, aliases work: solid house
+FA.Icon(name: "star", style: .regular)
+FA.Icon.all                             // every free icon
 ```
 
-Browse the icons on [fontawesome.com/search?ic=free](https://fontawesome.com/search?ic=free) or run the example app.
+Find icons on [fontawesome.com](https://fontawesome.com/search?ic=free) or in the [example app](#example-app).
 
 ## SwiftUI
 
+An icon is text, so it takes the foreground style and scales with Dynamic Type.
+
 ```swift
-// An icon is text: it takes the foreground style and scales with Dynamic Type.
 Text(fa: .solid(.house))
 Text(fa: .brands(.github), size: 28)
     .foregroundStyle(.purple)
@@ -114,7 +118,6 @@ Text(fa: .brands(.github), size: 28)
 // Inside text, also localized
 Text("Follow me on \(fa: .brands(.github))")
 
-// Label
 Label("Settings", fa: .solid(.gear))
 
 // Size and color for a group of icons
@@ -124,27 +127,36 @@ HStack {
 }
 .faIcon(size: 30, relativeTo: .title, color: .green)
 
-// Where an Image is required (template image, color it with foregroundStyle)
-Image(fa: .brands(.swift), size: 28)
+// Where an Image is required: a template image
+Image(fa: .solid(.star), size: 28)
 
 // The font itself
-Text("\u{f015}").font(.fontAwesome(.solid, size: 20))
+Font.fontAwesome(.solid, size: 20)
 ```
 
 ## UIKit
 
-### UIImage
+```swift
+imageView.image = UIImage(icon: .solid(.bell), size: CGSize(width: 24, height: 24))
+
+label.faIcon = .brands(.github)
+label.setFAText(prefixText: "Follow me on ", icon: .brands(.github), postfixText: "", size: 17)
+
+button.setFAIcon(icon: .solid(.gear), iconSize: 22, forState: .normal)
+barButtonItem.faIcon = .solid(.bars)
+tabBarItem.setFAIcon(icon: .solid(.house))
+```
+
+<details>
+<summary><b>UIImage</b>: colors, tint, shadow, stacked icons</summary>
 
 ```swift
-UIImage(icon: .brands(.twitter), size: CGSize(width: 35, height: 35))
+UIImage(icon: .solid(.bell), size: CGSize(width: 35, height: 35), textColor: .red, backgroundColor: .black)
 
-// Colors
-UIImage(icon: .brands(.twitter), size: CGSize(width: 35, height: 35), textColor: .red, backgroundColor: .black)
-
-// Following tintColor
+// Follows tintColor
 UIImage(icon: .solid(.bell), size: CGSize(width: 24, height: 24)).withRenderingMode(.alwaysTemplate)
 
-// With a shadow (the icon shrinks so the shadow fits)
+// Shadow: the icon shrinks so the shadow fits
 let shadow = NSShadow()
 shadow.shadowOffset = CGSize(width: 0, height: 2)
 shadow.shadowBlurRadius = 3
@@ -154,27 +166,21 @@ UIImage(icon: .solid(.star), size: CGSize(width: 40, height: 40), textColor: .sy
 UIImage(bgIcon: .regular(.square), bgTextColor: .white, topIcon: .brands(.twitter), topTextColor: .white, bgLarge: true)
 UIImage(bgIcon: .solid(.camera), bgTextColor: .black, topIcon: .solid(.ban), topTextColor: .red, bgLarge: false)
 ```
+</details>
 
-### UILabel
+<details>
+<summary><b>UILabel</b> and <b>UIButton</b>: icon, text with icon, colors</summary>
 
 ```swift
 label.faIcon = .brands(.github)
-label.faIcon = nil   // remove the icon
-
+label.faIcon = nil                                   // remove the icon
 label.setFAIcon(icon: .brands(.github), iconSize: 35)
 
-label.setFAText(prefixText: "follow me on ", icon: .brands(.twitter), postfixText: ". Thanks!", size: 17)
-
-// Bigger icon in another color, centered on the text
+// Text with an icon. A bigger icon is centered on the text, and it can have its own color.
 label.setFAText(prefixText: "follow me on ", icon: .brands(.twitter), postfixText: ". Thanks!",
                 size: 17, iconSize: 25, iconColor: .systemBlue)
-
 label.setFAColor(color: .red)
-```
 
-### UIButton
-
-```swift
 button.setFAIcon(icon: .brands(.github), forState: .normal)
 button.setFAIcon(icon: .brands(.github), iconSize: 35, forState: .normal)
 button.setFAIcon(icon: nil, forState: .normal)        // remove the icon
@@ -182,20 +188,26 @@ button.setFAText(prefixText: "follow me on ", icon: .brands(.twitter), postfixTe
                  size: 17, forState: .normal, iconSize: 22, iconColor: .systemBlue)
 button.setFATitleColor(color: .red, forState: .normal)
 ```
+</details>
 
-### UIBarButtonItem, UITabBarItem, UISegmentedControl
+<details>
+<summary><b>Bars</b>: UIBarButtonItem, UITabBarItem, UISegmentedControl, navigation title</summary>
 
 ```swift
-barButtonItem.faIcon = .solid(.bars)               // template image, follows tintColor
+barButtonItem.faIcon = .solid(.bars)                 // template image, follows tintColor
 barButtonItem.setFAIcon(icon: .solid(.bars), iconSize: 28)
 
-tabBarItem.setFAIcon(icon: .solid(.house))          // template images, follow the tab bar colors
+tabBarItem.setFAIcon(icon: .solid(.house))           // template images, follow the tab bar colors
 tabBarItem.setFAIcon(icon: .solid(.house), textColor: .gray, selectedTextColor: .systemBlue)
 
 segmentedControl.setFAIcon(icon: .brands(.apple), forSegmentAtIndex: 0)
-```
 
-### UITextField, UIImageView, UIStepper, UISlider, UIViewController
+viewController.faTitle = .brands(.github)            // icon as the navigation bar title
+```
+</details>
+
+<details>
+<summary><b>Controls</b>: UITextField, UIImageView, UIStepper, UISlider</summary>
 
 ```swift
 textField.setLeftViewFAIcon(icon: .solid(.magnifyingGlass))
@@ -208,11 +220,10 @@ stepper.setFADecrementImage(icon: .solid(.minus))
 
 slider.setFAMinimumValueImage(icon: .solid(.volumeLow))
 slider.setFAMaximumValueImage(icon: .solid(.volumeHigh))
-
-viewController.faTitle = .brands(.github)          // icon as the navigation bar title
 ```
+</details>
 
-## AppKit (macOS)
+## AppKit
 
 ```swift
 NSImage(icon: .brands(.github), size: CGSize(width: 16, height: 16))                 // template image
@@ -225,49 +236,54 @@ textField.setFAText(prefixText: "Star ", icon: .regular(.star), postfixText: "",
 NSFont.fontAwesome(.solid, size: 20)
 ```
 
-In SwiftUI on macOS everything from the SwiftUI section works the same.
+On macOS the SwiftUI API works the same.
 
 ## Example app
 
-[`Example/`](Example) is a SwiftUI app with a searchable gallery of all icons (tap one for the code) and the
-examples above. Open `Example/FontAwesomeExample.xcodeproj` and run it. The project is generated with
-[XcodeGen](https://github.com/yonaskolb/XcodeGen) from `Example/project.yml`.
+[`Example/`](Example) is a SwiftUI app with a searchable gallery of every icon (tap one for its code)
+and the examples from this README. Open `Example/FontAwesomeExample.xcodeproj` and run it.
+
+## Migrating from 1.x
+
+> [!TIP]
+> 1.x code keeps compiling. `FAType` maps the Font Awesome 4.7 names to Font Awesome 7 (`.FAHome` → `.solid(.house)`),
+> and each deprecation warning names the replacement. See [MIGRATION.md](MIGRATION.md) for the details.
 
 ## Updating Font Awesome
 
-The icon enums and fonts are generated, never edited by hand:
+The icon enums and the fonts are generated, never edited by hand:
 
 ```bash
 tools/update-fontawesome.sh          # latest release
 tools/update-fontawesome.sh 7.3.1    # a given version
 ```
 
-The script downloads the Font Awesome Free desktop release with the GitHub CLI, copies the fonts and the license,
-and regenerates `Sources/FontAwesomeSwift/Generated`. CI checks that the generated code matches the bundled version.
+The script downloads Font Awesome Free with the GitHub CLI, copies the fonts and the license and regenerates
+[`Sources/FontAwesomeSwift/Generated`](Sources/FontAwesomeSwift/Generated). CI checks that they match.
 
-## Migrating from 1.x
+## Contributing
 
-1.x code keeps compiling: `FAType` and the old methods are still there, deprecated, and map the Font Awesome 4.7
-names to Font Awesome 7 (`.FAHome` → `.solid(.house)`). Fix the warnings one by one, or read [MIGRATION.md](MIGRATION.md).
+Issues and pull requests are welcome. Run the tests with `swift test` (macOS) or
+`xcodebuild test -scheme Font-Awesome-Swift -destination 'platform=iOS Simulator,name=iPhone 17'`.
+Changes to the icon list go into [`tools/generate.py`](tools/generate.py), not into the generated files.
+See [CHANGELOG.md](CHANGELOG.md) for the release history.
 
-## Licenses
+## License
 
 - **Font-Awesome-Swift** (the Swift code): [MIT](LICENSE), © 2015–2026 Patrik Vaberer.
 - **Font Awesome Free** by [Fonticons, Inc.](https://fontawesome.com), bundled unmodified:
-  - fonts: [SIL OFL 1.1](https://scripts.sil.org/OFL),
-  - icons: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
-  - full text in [`LICENSE-FontAwesome.txt`](Sources/FontAwesomeSwift/Resources/LICENSE-FontAwesome.txt),
-    also included in the package and the pod.
+  fonts under [SIL OFL 1.1](https://openfontlicense.org), icons under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  The full text is in [`LICENSE-FontAwesome.txt`](Sources/FontAwesomeSwift/Resources/LICENSE-FontAwesome.txt) and ships with the package.
+
+If your app shows the icons, credit Font Awesome, for example “Icons by Font Awesome (fontawesome.com), CC BY 4.0”
+on an acknowledgements screen.
 
 Font Awesome is a trademark of Fonticons, Inc. This project is not affiliated with or endorsed by Fonticons.
 Brand icons are trademarks of their owners: use them only to refer to the company, product or service they represent.
 
-If you show Font Awesome icons in your app, the license is bundled with the fonts. Font Awesome asks for a credit,
-for example “Icons by Font Awesome (fontawesome.com), CC BY 4.0” on your app's acknowledgements screen.
-
 ## Author
 
-Patrik Vaberer · [LinkedIn](https://www.linkedin.com/in/vaberer) · [GitHub](https://github.com/Vaberer)
+Made by [Patrik Vaberer](https://www.linkedin.com/in/vaberer). Version 2.0 was modernized with
+[Claude Code](https://claude.com/claude-code).
 
-Version 2.0 was modernized with the help of [Claude Code](https://claude.com/claude-code).
-If this library saves you time, a ★ helps others find it.
+If the library saves you time, a ⭐ helps others find it.

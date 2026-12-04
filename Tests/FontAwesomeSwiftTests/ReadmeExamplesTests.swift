@@ -23,8 +23,10 @@ struct ReadmeExamplesTests {
             .faIcon(size: 30, relativeTo: .title, color: .green),
             Image(fa: .brands(.swift), size: 28),
             Text("\u{f015}").font(.fontAwesome(.solid, size: 20)),
+            Image(fa: .solid(.star), size: 28),
         ]
-        #expect(views.count == 8)
+        #expect(views.count == 9)
+        _ = Font.fontAwesome(.solid, size: 20)
     }
 
     @Test func iconExamples() {
@@ -48,6 +50,9 @@ struct ReadmeExamplesTests {
         _ = UIImage(bgIcon: .solid(.camera), bgTextColor: .black, topIcon: .solid(.ban), topTextColor: .red, bgLarge: false)
 
         let label = UILabel()
+        let imageView0 = UIImageView()
+        imageView0.image = UIImage(icon: .solid(.bell), size: CGSize(width: 24, height: 24))
+        label.setFAText(prefixText: "Follow me on ", icon: .brands(.github), postfixText: "", size: 17)
         label.faIcon = .brands(.github)
         label.faIcon = nil
         #expect(label.text == nil)
