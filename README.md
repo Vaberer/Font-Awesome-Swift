@@ -84,7 +84,9 @@ targets: [
 > and ends at 1.7.2. Install 2.x from the Git tag, or switch to Swift Package Manager.
 
 ```ruby
-pod 'Font-Awesome-Swift', :git => 'https://github.com/Vaberer/Font-Awesome-Swift.git', :tag => '2.0.0'
+pod 'Font-Awesome-Swift',
+    :git => 'https://github.com/Vaberer/Font-Awesome-Swift.git',
+    :tag => '2.0.0'
 ```
 
 With CocoaPods the module is `Font_Awesome_Swift`.
