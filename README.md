@@ -69,7 +69,13 @@ targets: [
 ]
 ```
 
-**Requirements:** Xcode 16+ (Swift 6), iOS 15, macOS 12, tvOS 15 or visionOS 1.
+| Requirement | Version |
+|---|---|
+| Xcode | 16 or newer (Swift 6), tested with 27.2 |
+| iOS / iPadOS | 15+ |
+| macOS | 12+ |
+| tvOS | 15+ |
+| visionOS | 1+ |
 
 ### CocoaPods
 
@@ -246,8 +252,22 @@ and the examples from this README. Open `Example/FontAwesomeExample.xcodeproj` a
 ## Migrating from 1.x
 
 > [!TIP]
-> 1.x code keeps compiling. `FAType` maps the Font Awesome 4.7 names to Font Awesome 7 (`.FAHome` → `.solid(.house)`),
-> and each deprecation warning names the replacement. See [MIGRATION.md](MIGRATION.md) for the details.
+> 1.x code keeps compiling. Each deprecation warning names the replacement.
+
+<details>
+<summary><b>The most common changes</b></summary>
+
+| 1.x | 2.0 |
+|---|---|
+| `FAType.FAHome` | `.solid(.house)` |
+| `FAType.FAStarO` (outline) | `.regular(.star)` |
+| `FAType.FAGithub` | `.brands(.github)` |
+| `label.FAIcon = …` | `label.faIcon = …` |
+| `viewController.FATitle = …` | `viewController.faTitle = …` |
+| `pod 'Font-Awesome-Swift', '~> 1.7'` | Swift Package Manager, or CocoaPods from the Git tag |
+
+Outline icons (`…O`) moved to the **regular** style, logos to **brands**. Full guide: [MIGRATION.md](MIGRATION.md).
+</details>
 
 ## Updating Font Awesome
 
@@ -266,6 +286,8 @@ The script downloads Font Awesome Free with the GitHub CLI, copies the fonts and
 Issues and pull requests are welcome. Run the tests with `swift test` (macOS) or
 `xcodebuild test -scheme Font-Awesome-Swift -destination 'platform=iOS Simulator,name=iPhone 17'`.
 Changes to the icon list go into [`tools/generate.py`](tools/generate.py), not into the generated files.
+The README images are rendered with SwiftUI by [`tools/ReadmeImages`](tools/ReadmeImages):
+`swift run --package-path tools/ReadmeImages ReadmeImages resources`.
 See [CHANGELOG.md](CHANGELOG.md) for the release history.
 
 ## License

@@ -32,3 +32,5 @@ xcuserdata
 .build/
 .swiftpm/
 Package.resolved
+
+tools/ReadmeImages/.build/
